@@ -1,7 +1,7 @@
 from time import clock_getres
 
 import pygame, constants, player
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from constants import PLAYER_TURN_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import Player
 
@@ -24,6 +24,7 @@ def main():
                 return
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
 
