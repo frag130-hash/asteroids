@@ -3,7 +3,7 @@ from turtle import up
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
 import pygame, constants, player
-from constants import PLAYER_TURN_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
+from constants import ASTEROID_POINTS, PLAYER_TURN_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state, log_event
 from player import Player
 import sys
@@ -24,7 +24,7 @@ def main():
     Shot.containers = (shots, drawable, updatable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroid_field = AsteroidField()
-
+    score = 0
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -43,6 +43,7 @@ def main():
             if a.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Final Score: {score}")
                 sys.exit()
         for a in asteroids:
             for s in shots:
@@ -50,6 +51,8 @@ def main():
                     log_event("asteroid_shot")
                     s.kill()
                     a.split()
+                    score += ASTEROID_POINTS
+                    print(f"Score: {score}")
         for d in drawable:
             d.draw(screen)
         pygame.display.flip()
